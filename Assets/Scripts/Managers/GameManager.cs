@@ -40,6 +40,11 @@ public class GameManager : MonoBehaviour
         isGameRunning = false;
 
         Debug.Log("Game Over");
+        Debug.Log("Game Over");
+        Debug.Log("Game Over");
+        Debug.Log("Game Over");
+        Debug.Log("Game Over");
+        Debug.Log("Game Over");
     }
 }
 }
