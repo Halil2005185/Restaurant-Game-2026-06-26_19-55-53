@@ -7,10 +7,12 @@ public class Customer : MonoBehaviour
     public Sprite[] customerSprites;
 
     private SpriteRenderer spriteRenderer;
+    private OrderBubbleUI orderBubbleUI;
 
     private void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        orderBubbleUI = GetComponentInChildren<OrderBubbleUI>();
 
         if (customerSprites.Length > 0)
         {
@@ -18,6 +20,7 @@ public class Customer : MonoBehaviour
             spriteRenderer.sprite = customerSprites[randomIndex];
         }
 
+        // Generate the customer's order
         order = OrderGenerator.GenerateOrder();
 
         Debug.Log("===== NEW ORDER =====");
@@ -29,6 +32,23 @@ public class Customer : MonoBehaviour
         }
 
         Debug.Log("Sauce: " + order.sauce);
-        Debug.Log("Drink: " + order.drink + " x" + order.drinkAmount);
+
+        foreach (DrinkOrder drink in order.drinks)
+        {
+            Debug.Log("Drink: " + drink.drink + " x" + drink.amount);
+        }
     }
+
+    public void ShowOrder()
+{
+    Debug.Log("Show Order Called");
+
+    if (orderBubbleUI == null)
+        return;
+
+    foreach (Ingredient ingredient in order.ingredients)
+    {
+        orderBubbleUI.AddIngredientIcon(ingredient);
+    }
+}
 }

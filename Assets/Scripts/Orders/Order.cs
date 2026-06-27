@@ -9,7 +9,12 @@ public class Order
 
     public Sauce sauce;
 
-    public Drink drink;
+    public List<DrinkOrder> drinks = new();
+}
 
-    public int drinkAmount;
+[System.Serializable]
+public class DrinkOrder
+{
+    public Drink drink;
+    public int amount;
 }

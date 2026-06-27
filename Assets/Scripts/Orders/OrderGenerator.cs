@@ -7,28 +7,69 @@ public static class OrderGenerator
     {
         Order order = new Order();
 
+        // Main food
         order.food = Food.Shawarma;
 
-        if (Random.value > 0.5f)
-            order.ingredients.Add(Ingredient.Onion);
+        // ---------------- Ingredients ----------------
 
-        if (Random.value > 0.5f)
-            order.ingredients.Add(Ingredient.Tomato);
+        List<Ingredient> allIngredients = new()
+        {
+            Ingredient.Fries,
+            Ingredient.Pickle,
+            Ingredient.Parsley,
+            Ingredient.Onion,
+            Ingredient.Tomato,
+            Ingredient.Lettuce
+        };
 
-        if (Random.value > 0.5f)
-            order.ingredients.Add(Ingredient.Lettuce);
+        int ingredientCount = Random.Range(0, 4); // 0-3 ingredients
 
-        if (Random.value > 0.5f)
-            order.ingredients.Add(Ingredient.Pickle);
+        for (int i = 0; i < ingredientCount; i++)
+        {
+            int index = Random.Range(0, allIngredients.Count);
 
-        if (Random.value > 0.5f)
-            order.ingredients.Add(Ingredient.Fries);
+            order.ingredients.Add(allIngredients[index]);
 
-        order.sauce = Random.value > 0.5f ? Sauce.Garlic : Sauce.Hot;
+            // Remove so it can't be selected twice
+            allIngredients.RemoveAt(index);
+        }
 
-        order.drink = (Drink)Random.Range(1, 6);
+        // ---------------- Sauce ----------------
 
-        order.drinkAmount = Random.Range(1, 4);
+        Sauce[] sauces =
+        {
+            Sauce.None,
+            Sauce.Garlic,
+            Sauce.Hot
+        };
+
+        order.sauce = sauces[Random.Range(0, sauces.Length)];
+
+        // ---------------- Drinks ----------------
+
+        List<Drink> allDrinks = new()
+        {
+            Drink.Cola,
+            Drink.Fanta,
+            Drink.Sprite,
+            Drink.Water,
+            Drink.Ayran
+        };
+
+        int drinkTypes = Random.Range(0, 3); // 0-2 different drinks
+
+        for (int i = 0; i < drinkTypes; i++)
+        {
+            int index = Random.Range(0, allDrinks.Count);
+
+            DrinkOrder drinkOrder = new DrinkOrder();
+            drinkOrder.drink = allDrinks[index];
+            drinkOrder.amount = Random.Range(1, 3); // 1-2
+
+            order.drinks.Add(drinkOrder);
+
+            allDrinks.RemoveAt(index);
+        }
 
         return order;
     }
