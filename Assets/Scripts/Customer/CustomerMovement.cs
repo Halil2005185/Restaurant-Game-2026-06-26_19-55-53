@@ -2,15 +2,21 @@ using UnityEngine;
 
 public class CustomerMovement : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public float moveSpeed = 3f;
+
+    private Vector3 targetPosition;
+
+    private void Update()
     {
-        
+        transform.position = Vector3.MoveTowards(
+            transform.position,
+            targetPosition,
+            moveSpeed * Time.deltaTime
+        );
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SetTarget(Transform target)
     {
-        
+        targetPosition = target.position;
     }
 }

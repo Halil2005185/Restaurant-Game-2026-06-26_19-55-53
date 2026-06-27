@@ -1,16 +1,15 @@
-using UnityEngine;
+using System.Collections.Generic;
 
-public class Order : MonoBehaviour
+[System.Serializable]
+public class Order
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public Food food;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public List<Ingredient> ingredients = new();
+
+    public Sauce sauce;
+
+    public Drink drink;
+
+    public int drinkAmount;
 }

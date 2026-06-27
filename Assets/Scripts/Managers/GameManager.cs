@@ -10,40 +10,40 @@ public class GameManager : MonoBehaviour
     [Header("Game State")]
     public bool isGameRunning = false;
 
-    private void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
+ private void Awake()
+{
+    Debug.Log("Awake");
 
-    private void Start()
+    if (Instance == null)
     {
-        isGameRunning = true;
+        Instance = this;
+        Debug.Log("Instance Set");
     }
+    else
+    {
+        Debug.Log("Duplicate");
+        Destroy(gameObject);
+    }
+}
 
-  private void Update()
+  private void Start()
+{
+    Debug.Log("Start");
+    isGameRunning = true;
+}
+ private void Update()
 {
     if (!isGameRunning)
         return;
 
     gameTime -= Time.deltaTime;
 
+
     if (gameTime <= 0)
     {
         gameTime = 0;
         isGameRunning = false;
 
-        Debug.Log("Game Over");
-        Debug.Log("Game Over");
-        Debug.Log("Game Over");
-        Debug.Log("Game Over");
-        Debug.Log("Game Over");
         Debug.Log("Game Over");
     }
 }
