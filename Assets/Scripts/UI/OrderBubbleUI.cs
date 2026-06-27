@@ -5,20 +5,66 @@ public class OrderBubbleUI : MonoBehaviour
 {
     [Header("References")]
     public IngredientIconDatabase iconDatabase;
-    public Transform ingredientContainer;
+
+    public Image foodIcon;
+    public Transform ingredientsContainer;
+    public Transform sauceContainer;
+    public Transform drinksContainer;
+
     public GameObject ingredientIconPrefab;
 
-    public void AddIngredientIcon(Ingredient ingredient)
+    public void ShowOrder(Order order)
     {
-        GameObject icon = Instantiate(ingredientIconPrefab, ingredientContainer);
+foreach (Transform child in ingredientsContainer)
+    {
+        Destroy(child.gameObject);
+    }
 
-        Image image = icon.GetComponent<Image>();
+    foreach (Transform child in sauceContainer)
+    {
+        Destroy(child.gameObject);
+    }
 
-        Sprite sprite = iconDatabase.GetIcon(ingredient);
+    foreach (Transform child in drinksContainer)
+    {
+        Destroy(child.gameObject);
+    }
 
-        if (sprite != null)
+        // 1. صورة الدونر
+        Sprite foodSprite = iconDatabase.GetFoodIcon(order.food);
+Debug.Log(foodSprite);
+
+        if (foodSprite != null)
+            foodIcon.sprite = foodSprite;
+
+        // 2. المكونات
+        foreach (Ingredient ingredient in order.ingredients)
         {
-            image.sprite = sprite;
+            AddIcon(ingredientsContainer, iconDatabase.GetIcon(ingredient));
         }
+
+        // 3. الصوص
+        if (order.sauce != Sauce.None)
+        {
+            AddIcon(sauceContainer, iconDatabase.GetSauceIcon(order.sauce));
+        }
+
+        // 4. المشروبات
+        foreach (DrinkOrder drinkOrder in order.drinks)
+        {
+            for (int i = 0; i < drinkOrder.amount; i++)
+            {
+                AddIcon(drinksContainer, iconDatabase.GetDrinkIcon(drinkOrder.drink));
+            }
+        }
+    }
+
+    private void AddIcon(Transform container, Sprite sprite)
+    {
+        if (sprite == null) return;
+
+        GameObject icon = Instantiate(ingredientIconPrefab, container);
+        Image image = icon.GetComponent<Image>();
+        image.sprite = sprite;
     }
 }

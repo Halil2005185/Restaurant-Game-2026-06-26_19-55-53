@@ -22,6 +22,7 @@ public class Customer : MonoBehaviour
 
         // Generate the customer's order
         order = OrderGenerator.GenerateOrder();
+orderBubbleUI.gameObject.SetActive(false);
 
         Debug.Log("===== NEW ORDER =====");
         Debug.Log("Food: " + order.food);
@@ -37,18 +38,17 @@ public class Customer : MonoBehaviour
         {
             Debug.Log("Drink: " + drink.drink + " x" + drink.amount);
         }
+
     }
 
-    public void ShowOrder()
+ public void ShowOrder()
 {
     Debug.Log("Show Order Called");
 
     if (orderBubbleUI == null)
         return;
 
-    foreach (Ingredient ingredient in order.ingredients)
-    {
-        orderBubbleUI.AddIngredientIcon(ingredient);
-    }
+    orderBubbleUI.gameObject.SetActive(true);
+    orderBubbleUI.ShowOrder(order);
 }
 }
