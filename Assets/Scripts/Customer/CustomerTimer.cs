@@ -38,7 +38,7 @@ public class CustomerTimer : MonoBehaviour
         }
     }
 
-    void LeaveRestaurant()
+    public void LeaveRestaurant()
     {
         leaving = true;
         movement.SetTarget(manager.exitPoint);
