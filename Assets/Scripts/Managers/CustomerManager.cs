@@ -21,6 +21,9 @@ public GameObject[] customerPrefabs;
 
     private void Update()
     {
+        if (GameManager.Instance == null)
+            return;
+
         if (!GameManager.Instance.isGameRunning)
             return;
 

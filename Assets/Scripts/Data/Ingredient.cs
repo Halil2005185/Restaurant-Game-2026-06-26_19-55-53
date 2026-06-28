@@ -5,5 +5,6 @@ public enum Ingredient
     Tomato,
     Lettuce,
     Pickle,
-    Fries
+    Fries,
+    Meat
 }

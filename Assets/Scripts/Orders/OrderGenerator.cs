@@ -11,6 +11,7 @@ public static class OrderGenerator
 
         List<Ingredient> allIngredients = new()
         {
+            Ingredient.Meat,
             Ingredient.Fries,
             Ingredient.Pickle,
             Ingredient.Parsley,
@@ -28,15 +29,16 @@ public static class OrderGenerator
             allIngredients.RemoveAt(index);
         }
 
-Sauce[] sauces =
-{
-    Sauce.None,
-    Sauce.Garlic,
-    Sauce.Hot,
-    Sauce.Mustard,
-    Sauce.BBQ,
-    Sauce.Ketchup
-};        order.sauce = sauces[Random.Range(0, sauces.Length)];
+        Sauce[] sauces =
+        {
+            Sauce.None,
+            Sauce.Garlic,
+            Sauce.Hot,
+            Sauce.Mustard,
+            Sauce.BBQ,
+            Sauce.Ketchup
+        };
+        order.sauce = sauces[Random.Range(0, sauces.Length)];
 
         List<Drink> allDrinks = new()
         {
@@ -47,14 +49,15 @@ Sauce[] sauces =
             Drink.Ayran
         };
 
-        int drinkTypes = Random.Range(0, 3);
+        // Generates at most 1 type of drink, with amount 1
+        int drinkTypes = Random.Range(0, 2); // 0 or 1
 
         for (int i = 0; i < drinkTypes; i++)
         {
             int index = Random.Range(0, allDrinks.Count);
             DrinkOrder drinkOrder = new DrinkOrder();
             drinkOrder.drink = allDrinks[index];
-            drinkOrder.amount = Random.Range(1, 3);
+            drinkOrder.amount = 1;
             order.drinks.Add(drinkOrder);
             allDrinks.RemoveAt(index);
         }
