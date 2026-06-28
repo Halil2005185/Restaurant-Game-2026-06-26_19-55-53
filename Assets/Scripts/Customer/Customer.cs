@@ -181,6 +181,8 @@ public class Customer : MonoBehaviour
         if (!SauceMatches(order.sauce, FoodController.Instance.sauce))
         {
             Debug.Log("Sauce check failed.");
+                        Debug.Log("Sauce check failed.");
+
             return false;
         }
 
@@ -216,6 +218,7 @@ public class Customer : MonoBehaviour
         return true;
     }
 
+// Check if the sauce matches the order
     private bool SauceMatches(Sauce orderSauce, Sauce preparedSauce)
     {
         return orderSauce == preparedSauce;
