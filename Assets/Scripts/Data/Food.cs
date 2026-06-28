@@ -1,4 +1,5 @@
 public enum Food
 {
-    Shawarma
+    Shawarma,
+    None
 }

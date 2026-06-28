@@ -15,10 +15,7 @@ public class FriesSpawner : MonoBehaviour
         if (FoodController.Instance != null)
         {
             FoodController.Instance.AddIngredient(Ingredient.Fries);
-        }
-        else
-        {
-            Debug.LogWarning("FoodController.Instance is null! Make sure there is an active FoodController in the scene.");
+            FoodController.Instance.RegisterVisual(fries);
         }
     }
 }

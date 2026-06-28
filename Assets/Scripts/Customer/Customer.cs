@@ -18,9 +18,9 @@ public class Customer : MonoBehaviour
     private void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
-        orderBubbleUI = GetComponentInChildren<OrderBubbleUI>();
+        orderBubbleUI = GetComponentInChildren<OrderBubbleUI>(true);
 
-        if (customerSprites.Length > 0)
+        if (customerSprites != null && customerSprites.Length > 0)
         {
             int randomIndex = Random.Range(0, customerSprites.Length);
             spriteRenderer.sprite = customerSprites[randomIndex];
@@ -28,7 +28,11 @@ public class Customer : MonoBehaviour
 
         // Generate the customer's order
         order = OrderGenerator.GenerateOrder();
-        orderBubbleUI.gameObject.SetActive(false);
+        
+        if (orderBubbleUI != null)
+        {
+            orderBubbleUI.gameObject.SetActive(false);
+        }
 
         Debug.Log("===== NEW ORDER =====");
         Debug.Log("Food: " + order.food);
@@ -59,7 +63,7 @@ public class Customer : MonoBehaviour
 
     private void OnMouseDown()
     {
-        // 1. If player is holding a drink, try to give the drink first
+        // 1. If player is holding a drink, give the drink first
         if (DrinkManager.Instance != null && DrinkManager.Instance.selectedDrink != Drink.None)
         {
             Drink heldDrink = DrinkManager.Instance.selectedDrink;
@@ -70,8 +74,8 @@ public class Customer : MonoBehaviour
             return;
         }
 
-        // 2. Deliver the order when the sandwich is ready
-        if (SandwichManager.Instance != null && SandwichManager.Instance.sandwichReady)
+        // 2. If the doner has ingredients, deliver it to the customer
+        if (order.food != Food.None && FoodController.Instance != null && FoodController.Instance.ingredients.Count > 0)
         {
             DeliverOrder();
         }
@@ -99,6 +103,7 @@ public class Customer : MonoBehaviour
                 }
 
                 Debug.Log("Correct Drink served to customer!");
+                CheckOrderComplete();
                 return true;
             }
         }
@@ -113,7 +118,7 @@ public class Customer : MonoBehaviour
 
         if (matches)
         {
-            Debug.Log("Customer accepted the food! Matches successfully.");
+            Debug.Log("happy");
             if (MoneyManager.Instance != null)
             {
                 MoneyManager.Instance.AddMoney(correctMoneyReward);
@@ -122,11 +127,21 @@ public class Customer : MonoBehaviour
         }
         else
         {
-            Debug.Log("Customer rejected the food! Incorrect order.");
+            Debug.Log("angry");
             if (MoneyManager.Instance != null)
             {
                 MoneyManager.Instance.AddMoney(-incorrectMoneyPenalty);
             }
+        }
+
+        // Always remove food, ingredients, sauce from order (customer takes it either way)
+        order.food = Food.None;
+        order.ingredients.Clear();
+        order.sauce = Sauce.None;
+
+        if (orderBubbleUI != null)
+        {
+            orderBubbleUI.ShowOrder(order);
         }
 
         // Clear workbench visual and records
@@ -147,12 +162,7 @@ public class Customer : MonoBehaviour
             DrinkManager.Instance.ClearDrink();
         }
 
-        // Customer walks away
-        CustomerTimer timer = GetComponent<CustomerTimer>();
-        if (timer != null)
-        {
-            timer.LeaveRestaurant();
-        }
+        CheckOrderComplete();
     }
 
     private bool IsCorrectOrder()
@@ -174,14 +184,19 @@ public class Customer : MonoBehaviour
             return false;
         }
 
-        // 3. Check if all drinks are served
-        if (order.drinks.Count > 0)
-        {
-            Debug.Log("Drink check failed: Customer still has pending drinks in their order.");
-            return false;
-        }
-
         return true;
+    }
+
+    private void CheckOrderComplete()
+    {
+        if (order.food == Food.None && order.drinks.Count == 0)
+        {
+            CustomerTimer timer = GetComponent<CustomerTimer>();
+            if (timer != null)
+            {
+                timer.LeaveRestaurant();
+            }
+        }
     }
 
     private bool IngredientsMatch(List<Ingredient> orderIngredients, List<Ingredient> preparedIngredients)

@@ -15,6 +15,7 @@ public class OnionSpawner : MonoBehaviour
         if (FoodController.Instance != null)
         {
             FoodController.Instance.AddIngredient(Ingredient.Onion);
+            FoodController.Instance.RegisterVisual(onion);
         }
     }
 }

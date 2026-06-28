@@ -15,6 +15,7 @@ public class BBQSauceSpawner : MonoBehaviour
         if (FoodController.Instance != null)
         {
             FoodController.Instance.SetSauce(Sauce.BBQ);
+            FoodController.Instance.RegisterVisual(bbqSauce);
         }
     }
 }

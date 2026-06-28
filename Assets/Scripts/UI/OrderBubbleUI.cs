@@ -31,11 +31,17 @@ foreach (Transform child in ingredientsContainer)
     }
 
         // 1. صورة الدونر
-        Sprite foodSprite = iconDatabase.GetFoodIcon(order.food);
-Debug.Log(foodSprite);
-
-        if (foodSprite != null)
-            foodIcon.sprite = foodSprite;
+        if (order.food == Food.None)
+        {
+            foodIcon.gameObject.SetActive(false);
+        }
+        else
+        {
+            foodIcon.gameObject.SetActive(true);
+            Sprite foodSprite = iconDatabase.GetFoodIcon(order.food);
+            if (foodSprite != null)
+                foodIcon.sprite = foodSprite;
+        }
 
         // 2. المكونات
         foreach (Ingredient ingredient in order.ingredients)

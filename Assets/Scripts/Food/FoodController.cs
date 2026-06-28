@@ -3,7 +3,24 @@ using UnityEngine;
 
 public class FoodController : MonoBehaviour
 {
-    public static FoodController Instance;
+    private static FoodController _instance;
+    public static FoodController Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindFirstObjectByType<FoodController>();
+                if (_instance == null)
+                {
+                    GameObject go = new GameObject("FoodController");
+                    _instance = go.AddComponent<FoodController>();
+                    Debug.Log("FoodController auto-created.");
+                }
+            }
+            return _instance;
+        }
+    }
 
     [Header("Current Doner")]
     public List<Ingredient> ingredients = new();
@@ -16,9 +33,12 @@ public class FoodController : MonoBehaviour
     public BreadSpawner breadSpawner;
     public List<GameObject> ingredientVisuals = new();
 
+    // Tracks visuals added at runtime by spawners
+    private List<GameObject> activeVisuals = new();
+
     private void Awake()
     {
-        Instance = this;
+        _instance = this;
     }
 
     public void AddIngredient(Ingredient ingredient)
@@ -27,6 +47,14 @@ public class FoodController : MonoBehaviour
         {
             ingredients.Add(ingredient);
             Debug.Log("Added Ingredient: " + ingredient);
+        }
+    }
+
+    public void RegisterVisual(GameObject visual)
+    {
+        if (visual != null && !activeVisuals.Contains(visual))
+        {
+            activeVisuals.Add(visual);
         }
     }
 
@@ -53,11 +81,18 @@ public class FoodController : MonoBehaviour
         sauce = Sauce.None;
         drink = Drink.None;
 
+        // Auto-find BreadSpawner if not assigned
+        if (breadSpawner == null)
+        {
+            breadSpawner = FindFirstObjectByType<BreadSpawner>();
+        }
+
         if (breadSpawner != null)
         {
             breadSpawner.ResetBread();
         }
 
+        // Hide inspector-assigned visuals
         foreach (GameObject visual in ingredientVisuals)
         {
             if (visual != null)
@@ -65,5 +100,15 @@ public class FoodController : MonoBehaviour
                 visual.SetActive(false);
             }
         }
+
+        // Hide runtime-registered visuals
+        foreach (GameObject visual in activeVisuals)
+        {
+            if (visual != null)
+            {
+                visual.SetActive(false);
+            }
+        }
+        activeVisuals.Clear();
     }
 }

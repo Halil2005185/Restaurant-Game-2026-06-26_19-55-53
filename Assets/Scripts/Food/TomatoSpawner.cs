@@ -5,16 +5,17 @@ public class TomatoSpawner : MonoBehaviour
     public GameObject bread;
     public GameObject tomato;
 
- private void OnMouseDown()
-{
-    if (!bread.activeSelf)
-        return;
-
-    tomato.SetActive(true);
-
-    if (FoodController.Instance != null)
+    private void OnMouseDown()
     {
-        FoodController.Instance.AddIngredient(Ingredient.Tomato);
+        if (!bread.activeSelf)
+            return;
+
+        tomato.SetActive(true);
+
+        if (FoodController.Instance != null)
+        {
+            FoodController.Instance.AddIngredient(Ingredient.Tomato);
+            FoodController.Instance.RegisterVisual(tomato);
+        }
     }
-}
 }

@@ -2,41 +2,36 @@ using UnityEngine;
 
 public class SandwichManager : MonoBehaviour
 {
-    public static SandwichManager Instance;
+    private static SandwichManager _instance;
+    public static SandwichManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindFirstObjectByType<SandwichManager>();
+                if (_instance == null)
+                {
+                    GameObject go = new GameObject("SandwichManager");
+                    _instance = go.AddComponent<SandwichManager>();
+                    Debug.Log("SandwichManager auto-created.");
+                }
+            }
+            return _instance;
+        }
+    }
 
     public bool sandwichReady = false;
 
     private void Awake()
     {
-        Instance = this;
+        _instance = this;
     }
 
     public void SelectSandwich()
     {
         sandwichReady = true;
-        Debug.Log("Sandwich Selected");
-
-        // Try to deliver immediately to the customer at the counter
-        CustomerManager customerManager = FindFirstObjectByType<CustomerManager>();
-        if (customerManager != null)
-        {
-            Customer[] customers = FindObjectsByType<Customer>(FindObjectsSortMode.None);
-            Customer counterCustomer = null;
-            foreach (Customer c in customers)
-            {
-                CustomerTimer t = c.GetComponent<CustomerTimer>();
-                if (t != null && t.myPlace == customerManager.counterPoint)
-                {
-                    counterCustomer = c;
-                    break;
-                }
-            }
-
-            if (counterCustomer != null)
-            {
-                counterCustomer.DeliverOrder();
-            }
-        }
+        Debug.Log("Sandwich Selected (Saved for delivery)");
     }
 
     public void ClearSandwich()

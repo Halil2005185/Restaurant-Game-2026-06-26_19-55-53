@@ -15,6 +15,7 @@ public class MeatSpawner : MonoBehaviour
         if (FoodController.Instance != null)
         {
             FoodController.Instance.AddIngredient(Ingredient.Meat);
+            FoodController.Instance.RegisterVisual(meat);
         }
     }
 }
