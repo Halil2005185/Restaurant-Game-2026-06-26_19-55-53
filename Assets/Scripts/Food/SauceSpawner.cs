@@ -16,6 +16,7 @@ public class SauceSpawner : MonoBehaviour
         if (FoodController.Instance != null)
         {
             FoodController.Instance.SetSauce(sauceType);
+            FoodController.Instance.RegisterVisual(sauce);
         }
     }
 }

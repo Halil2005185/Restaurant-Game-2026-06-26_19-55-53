@@ -41,6 +41,14 @@ public class CustomerTimer : MonoBehaviour
     public void LeaveRestaurant()
     {
         leaving = true;
+
+        // Hide the order bubble so it doesn't follow the customer
+        OrderBubbleUI orderBubble = GetComponentInChildren<OrderBubbleUI>(true);
+        if (orderBubble != null)
+        {
+            orderBubble.gameObject.SetActive(false);
+        }
+
         movement.SetTarget(manager.exitPoint);
     }
 }

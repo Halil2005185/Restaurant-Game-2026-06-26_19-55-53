@@ -15,6 +15,7 @@ public class PicklesSpawner : MonoBehaviour
         if (FoodController.Instance != null)
         {
             FoodController.Instance.AddIngredient(Ingredient.Pickle);
+            FoodController.Instance.RegisterVisual(pickles);
         }
     }
 }

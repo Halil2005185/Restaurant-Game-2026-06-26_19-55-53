@@ -15,6 +15,7 @@ public class KetchupSauceSpawner : MonoBehaviour
         if (FoodController.Instance != null)
         {
             FoodController.Instance.SetSauce(Sauce.Ketchup);
+            FoodController.Instance.RegisterVisual(ketchupSauce);
         }
     }
 }

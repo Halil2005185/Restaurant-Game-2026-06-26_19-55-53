@@ -15,6 +15,7 @@ public class MustardSauceSpawner : MonoBehaviour
         if (FoodController.Instance != null)
         {
             FoodController.Instance.SetSauce(Sauce.Mustard);
+            FoodController.Instance.RegisterVisual(mustardSauce);
         }
     }
 }

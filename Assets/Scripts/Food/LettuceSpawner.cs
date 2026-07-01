@@ -15,6 +15,7 @@ public class LettuceSpawner : MonoBehaviour
         if (FoodController.Instance != null)
         {
             FoodController.Instance.AddIngredient(Ingredient.Lettuce);
+            FoodController.Instance.RegisterVisual(lettuce);
         }
     }
 }

@@ -15,6 +15,7 @@ public class ParsleySpawner : MonoBehaviour
         if (FoodController.Instance != null)
         {
             FoodController.Instance.AddIngredient(Ingredient.Parsley);
+            FoodController.Instance.RegisterVisual(parsley);
         }
     }
 }
