@@ -188,7 +188,6 @@ git clone https://github.com/Halil2005185/Restaurant-Game-2026-06-26_19-55-53.gi
 | Name | Role |
 |---|---|
 | **Halil Ismail** ([@Halil2005185](https://github.com/Halil2005185)) | Game developer: gameplay systems, managers, UI |
-| **Anas Brmjne** | Game developer: gameplay features |
 
 ---
 
