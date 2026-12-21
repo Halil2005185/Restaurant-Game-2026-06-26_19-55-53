@@ -45,7 +45,7 @@ The player works behind the counter of a shawarma (döner) shop. Each round last
 | **Sauces** | Garlic, Hot, Mustard, BBQ, Ketchup (or none) |
 | **Drinks** | Cola, Fanta, Sprite, Water, Ayran |
 
-Orders are **randomly generated**: 0–3 unique ingredients, a random sauce and an optional drink. No two customers are guaranteed the same order.
+Orders are **randomly generated**: 1–3 unique ingredients, a random sauce and an optional drink. No two customers are guaranteed the same order.
 
 ---
 

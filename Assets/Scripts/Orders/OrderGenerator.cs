@@ -20,7 +20,7 @@ public static class OrderGenerator
             Ingredient.Lettuce
         };
 
-        int ingredientCount = Random.Range(0, 4);
+        int ingredientCount = Random.Range(1, 4); // 1 to 3: an empty wrap cannot be delivered
 
         for (int i = 0; i < ingredientCount; i++)
         {
